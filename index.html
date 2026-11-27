@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Проекты Константина Попова на GitHub Pages. Сайты парков, отчёты, отраслевые справочники и личные коллекции.">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Каталог проектов | Константин Попов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f7f1; --ink: #1c2924; --green: #245741; --muted: #47564d;
+      --rule: #cdd3c6; --accent: #a7462f;
+      font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink); background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .frame { max-width: 1700px; margin: auto; padding: 0 clamp(22px, 3.5vw, 62px) 20px; }
+    .masthead { min-height: 66px; display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; border-bottom: 1px solid var(--rule); }
+    .byline { display: inline-flex; gap: 10px; align-items: center; font-weight: 650; letter-spacing: -.02em; }
+    .book { display: inline-block; width: 19px; height: 20px; border: 2px solid var(--green);
+      border-radius: 2px 3px 3px 2px; border-left-width: 5px; transform: rotate(-8deg); position: relative; }
+    .book::after { content: ""; position: absolute; top: 4px; left: 2px; right: 2px; border-top: 2px solid var(--green); }
+    .profile { font-size: 14px; text-decoration: none; display: inline-flex; gap: 7px; align-items: center;
+      min-height: 44px; color: var(--green); }
+    .profile:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px;
+      padding: clamp(25px, 4vh, 46px) 0 clamp(25px, 4vh, 46px); }
+    h1 { margin: 0; font: normal clamp(52px, 5.3vw, 83px)/1.05 Georgia, "Times New Roman", serif;
+      letter-spacing: -.055em; }
+    h1 em { color: var(--green); font-weight: normal; }
+    .tools { display: flex; gap: clamp(14px, 1.8vw, 28px); align-items: center; padding-bottom: 3px; }
+    .total { font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .search { position: relative; display: block; }
+    .search::before, .search::after { content: ""; position: absolute; pointer-events: none; }
+    .search::before { width: 10px; height: 10px; border: 1.5px solid var(--green);
+      border-radius: 50%; left: 13px; top: 14px; }
+    .search::after { width: 6px; height: 1.5px; transform: rotate(45deg); background: var(--green); left: 23px; top: 26px; }
+    input { appearance: none; height: 44px; width: clamp(178px, 16vw, 250px); padding: 7px 10px 7px 38px;
+      background: transparent; color: var(--ink); border: 1px solid #aab8a9; border-radius: 4px; font-size: 15px; }
+    input::placeholder { opacity: 1; color: var(--muted); }
+    .directory { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 32px); }
+    .shelf { min-width: 0; }
+    .section-head { display: flex; align-items: baseline; gap: 8px; justify-content: space-between;
+      border-top: 3px solid var(--green); border-bottom: 1px solid var(--rule); padding: 12px 0 10px; }
+    h2 { font-size: clamp(14px, 1.12vw, 18px); line-height: 1.25; font-weight: 650; letter-spacing: -.03em; margin: 0; }
+    .section-count { font: italic 16px/1 Georgia, serif; color: var(--green); }
+    .shelf ul { list-style: none; margin: 0; padding: 0; }
+    .shelf li { border-bottom: 1px solid var(--rule); }
+    .project { display: block; text-decoration: none; padding: clamp(12px, 1.7vh, 18px) 0; overflow-wrap: anywhere; }
+    .project-name { display: flex; align-items: baseline; gap: 5px; justify-content: space-between;
+      font: 600 clamp(15px, 1.15vw, 19px)/1.28 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.024em; }
+    .arrow { color: var(--accent); font: normal 14px/1 Arial, sans-serif; flex: none; }
+    .description { display: block; margin-top: 5px; font-size: clamp(13px, .99vw, 16px);
+      line-height: 1.42; color: var(--muted); }
+    .project:hover .project-name, .project:focus-visible .project-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .project:hover .arrow { transform: translate(1px,-1px); }
+    .empty { padding: 32px 0; border-top: 1px solid var(--rule); }
+    .empty p { margin: 0 0 12px; }
+    .empty button { border: 1px solid var(--green); background: transparent; color: var(--green);
+      border-radius: 4px; min-height: 44px; padding: 7px 13px; cursor: pointer; }
+    .note { font-size: 13px; color: var(--muted); margin: clamp(17px, 3vh, 30px) 0 0; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (min-width: 980px) and (max-height: 750px) {
+      .masthead { min-height: 54px; } .intro { padding: 22px 0; } .project { padding: 10px 0; }
+    }
+    @media (min-width: 980px) and (max-width: 1190px) {
+      .section-head { min-height: 60px; } .project { padding: 10px 0; }
+    }
+    @media (min-width: 701px) and (max-width: 979px) {
+      .directory { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px 22px; }
+      .intro { align-items: flex-start; } .tools { flex-direction: column-reverse; align-items: flex-end; gap: 5px; }
+      .description { font-size: 15px; }
+    }
+    @media (max-width: 700px) {
+      .frame { padding: 0 22px 26px; } .masthead { min-height: 57px; }
+      .intro { display: block; padding: 26px 0 22px; } h1 { font-size: clamp(38px, 10vw, 58px); }
+      .tools { justify-content: space-between; margin-top: 18px; padding: 0; gap: 10px; }
+      input { font-size: 16px; width: min(53vw, 250px); }
+      .directory { grid-template-columns: 1fr; gap: 28px; }
+      .section-head { padding: 11px 0; } h2 { font-size: 18px; }
+      .project { padding: 13px 0; } .project-name { font-size: 18px; } .description { font-size: 16px; }
+      .note { margin-top: 24px; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 13mm; }
+      :root { background: white; color: black; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .frame { padding: 0; } .masthead { min-height: 8mm; }
+      .intro { display: flex; align-items: baseline; padding: 6mm 0 5mm; }
+      h1 { font-size: 32pt; } .tools { margin: 0; display: block; }
+      .directory { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4mm; }
+      .section-head { padding: 3mm 0; border-top-width: 1.5pt; } h2 { font-size: 10pt; }
+      .project { padding: 3mm 0; } .project-name { font-size: 10pt; }
+      .description { font-size: 8.7pt; } .shelf li { break-inside: avoid; }
+      .search, .note, .profile, .arrow, .empty { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <span class="byline"><i class="book" aria-hidden="true"></i>Константин Попов</span>
+      <a class="profile" href="https://github.com/KonstantinPopov89">Профиль GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Каталог <em>проектов</em></h1>
+        <div class="tools">
+          <span class="total" id="total" role="status">20 проектов</span>
+          <label class="search" id="search-box" hidden>
+            <span class="sr">Найти проект</span><input id="search" type="search" placeholder="Найти проект" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="directory" id="directory"><section class="shelf" id="park-sites" aria-labelledby="h-park-sites"><div class="section-head"><h2 id="h-park-sites">Сайты парков</h2><span class="section-count" aria-label="4 проекта">4</span></div><ul><li data-project="tyumen-park-demo"><a class="project" href="https://konstantinpopov89.github.io/tyumen-park-demo/"><span class="project-name">Открытое небо<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Демо сайта парка в Тюмени. Аттракционы Цветного бульвара и билеты.</span></a></li><li data-project="funny-park-tolyatti-demos"><a class="project" href="https://konstantinpopov89.github.io/funny-park-tolyatti-demos/"><span class="project-name">ФАННИ парк<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Две версии сайта для тех, кто планирует выходной в Тольятти.</span></a></li><li data-project="vokrugsveta-park-demo"><a class="project" href="https://konstantinpopov89.github.io/vokrugsveta-park-demo/"><span class="project-name">Вокруг света<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Демо сайта омского парка с афишей, билетами и пополнением карты.</span></a></li><li data-project="vokrugsveta-queue-demo"><a class="project" href="https://konstantinpopov89.github.io/vokrugsveta-queue-demo/"><span class="project-name">Своё время<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Электронная очередь в Омске глазами гостя и сотрудника. Демо.</span></a></li></ul></section>
+<section class="shelf" id="yerevan" aria-labelledby="h-yerevan"><div class="section-head"><h2 id="h-yerevan">Парк Победы в Ереване</h2><span class="section-count" aria-label="4 проекта">4</span></div><ul><li data-project="victory-park-family-demo"><a class="project" href="https://konstantinpopov89.github.io/victory-park-family-demo/family-v6/ru/"><span class="project-name">Семейный визит<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Подбор аттракционов и билетов для всей семьи. Демо.</span></a></li><li data-project="victory-park-krasinsky-demo"><a class="project" href="https://konstantinpopov89.github.io/victory-park-krasinsky-demo/ru/"><span class="project-name">Аттракционы и билеты<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Демо выбора между разовой поездкой и безлимитным билетом.</span></a></li><li data-project="victory-park-scratch-demo"><a class="project" href="https://konstantinpopov89.github.io/victory-park-scratch-demo/ru/"><span class="project-name">Ваш день в парке<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Прототип маршрута с избранными аттракционами и QR-билетом.</span></a></li><li data-project="victory-park-yerevan-concept"><a class="project" href="https://konstantinpopov89.github.io/victory-park-yerevan-concept/"><span class="project-name">Парк лесных полян<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Концепция развития парка, мастер-план и сценарии посещения.</span></a></li></ul></section>
+<section class="shelf" id="reports" aria-labelledby="h-reports"><div class="section-head"><h2 id="h-reports">Отчёты и мониторинг</h2><span class="section-count" aria-label="5 проектов">5</span></div><ul><li data-project="parks-pulse"><a class="project" href="https://konstantinpopov89.github.io/parks-pulse/"><span class="project-name">Пульс парков<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Выручка парков в течение дня. Вход по паролю.</span></a></li><li data-project="victory-park-pulse"><a class="project" href="https://konstantinpopov89.github.io/victory-park-pulse/"><span class="project-name">Пульс Парка Победы<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Выручка и темп продаж в Ереване. Вход по паролю.</span></a></li><li data-project="ride-ops-dashboard"><a class="project" href="https://konstantinpopov89.github.io/ride-ops-dashboard/"><span class="project-name">Работа аттракционов<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Последний сигнал и история работы каждого аттракциона.</span></a></li><li data-project="ekb-rink-reports"><a class="project" href="https://konstantinpopov89.github.io/ekb-rink-reports/"><span class="project-name">Катки Екатеринбурга<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Рекомендации на день и недельные отчёты. Для входа нужен ключ.</span></a></li><li data-project="weekly-demo-park-report-w32"><a class="project" href="https://konstantinpopov89.github.io/weekly-demo-park-report-w32/"><span class="project-name">Неделя парка<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Образец недельного отчёта о выручке, погоде и событиях.</span></a></li></ul></section>
+<section class="shelf" id="reference" aria-labelledby="h-reference"><div class="section-head"><h2 id="h-reference">Справочники</h2><span class="section-count" aria-label="4 проекта">4</span></div><ul><li data-project="world-parks-atlas"><a class="project" href="https://konstantinpopov89.github.io/world-parks-atlas/"><span class="project-name">Парки мира<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Иллюстрированный атлас с картой и сравнением парков.</span></a></li><li data-project="attractions-encyclopedia"><a class="project" href="https://konstantinpopov89.github.io/attractions-encyclopedia/"><span class="project-name">Аттракционы мира<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Модели и производители оборудования. Можно сравнить характеристики.</span></a></li><li data-project="attractions-law"><a class="project" href="https://konstantinpopov89.github.io/attractions-law/"><span class="project-name">Закон об аттракционах<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Разбор 343-ФЗ на примерах регистрации, проверок и обучения.</span></a></li><li data-project="343fz"><a class="project" href="https://konstantinpopov89.github.io/343fz/"><span class="project-name">343-ФЗ по ролям<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Проверка применимости закона и калькулятор простоя аттракциона.</span></a></li></ul></section>
+<section class="shelf" id="other" aria-labelledby="h-other"><div class="section-head"><h2 id="h-other">Другие проекты</h2><span class="section-count" aria-label="3 проекта">3</span></div><ul><li data-project="skolkovo-ai-1c"><a class="project" href="https://konstantinpopov89.github.io/skolkovo-ai-1c/"><span class="project-name">ИИ-агенты в 1С<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Три выступления AI-клуба Сколково со схемами и примерами.</span></a></li><li data-project="tishe-stoic"><a class="project" href="https://konstantinpopov89.github.io/tishe-stoic/"><span class="project-name">Тише<i class="arrow" aria-hidden="true">↗</i></span><span class="description">Карточки по стоицизму с вопросами для размышления.</span></a></li><li data-project="myshows-serials"><a class="project" href="https://konstantinpopov89.github.io/myshows-serials/"><span class="project-name">Гербарий сериалов<i class="arrow" aria-hidden="true">↗</i></span><span class="description">История просмотров MyShows и подбор сериала на вечер.</span></a></li></ul></section></div>
+      <div class="empty" id="empty" hidden><p>По этому запросу проектов нет.</p><button type="button" id="clear">Показать все проекты</button></div>
+      <p class="note" id="note">Новые публикации на GitHub Pages появляются здесь автоматически.</p>
+    </main>
+  </div>
+  <script id="snapshot" type="application/json">[{"name":"343fz","group":"reference","title":"343-ФЗ по ролям","description":"Проверка применимости закона и калькулятор простоя аттракциона.","url":"https://konstantinpopov89.github.io/343fz/"},{"name":"attractions-encyclopedia","group":"reference","title":"Аттракционы мира","description":"Модели и производители оборудования. Можно сравнить характеристики.","url":"https://konstantinpopov89.github.io/attractions-encyclopedia/"},{"name":"attractions-law","group":"reference","title":"Закон об аттракционах","description":"Разбор 343-ФЗ на примерах регистрации, проверок и обучения.","url":"https://konstantinpopov89.github.io/attractions-law/"},{"name":"ekb-rink-reports","group":"reports","title":"Катки Екатеринбурга","description":"Рекомендации на день и недельные отчёты. Для входа нужен ключ.","url":"https://konstantinpopov89.github.io/ekb-rink-reports/"},{"name":"funny-park-tolyatti-demos","group":"park-sites","title":"ФАННИ парк","description":"Две версии сайта для тех, кто планирует выходной в Тольятти.","url":"https://konstantinpopov89.github.io/funny-park-tolyatti-demos/"},{"name":"myshows-serials","group":"other","title":"Гербарий сериалов","description":"История просмотров MyShows и подбор сериала на вечер.","url":"https://konstantinpopov89.github.io/myshows-serials/"},{"name":"parks-pulse","group":"reports","title":"Пульс парков","description":"Выручка парков в течение дня. Вход по паролю.","url":"https://konstantinpopov89.github.io/parks-pulse/"},{"name":"ride-ops-dashboard","group":"reports","title":"Работа аттракционов","description":"Последний сигнал и история работы каждого аттракциона.","url":"https://konstantinpopov89.github.io/ride-ops-dashboard/"},{"name":"skolkovo-ai-1c","group":"other","title":"ИИ-агенты в 1С","description":"Три выступления AI-клуба Сколково со схемами и примерами.","url":"https://konstantinpopov89.github.io/skolkovo-ai-1c/"},{"name":"tishe-stoic","group":"other","title":"Тише","description":"Карточки по стоицизму с вопросами для размышления.","url":"https://konstantinpopov89.github.io/tishe-stoic/"},{"name":"tyumen-park-demo","group":"park-sites","title":"Открытое небо","description":"Демо сайта парка в Тюмени. Аттракционы Цветного бульвара и билеты.","url":"https://konstantinpopov89.github.io/tyumen-park-demo/"},{"name":"victory-park-family-demo","group":"yerevan","title":"Семейный визит","description":"Подбор аттракционов и билетов для всей семьи. Демо.","url":"https://konstantinpopov89.github.io/victory-park-family-demo/family-v6/ru/"},{"name":"victory-park-krasinsky-demo","group":"yerevan","title":"Аттракционы и билеты","description":"Демо выбора между разовой поездкой и безлимитным билетом.","url":"https://konstantinpopov89.github.io/victory-park-krasinsky-demo/ru/"},{"name":"victory-park-pulse","group":"reports","title":"Пульс Парка Победы","description":"Выручка и темп продаж в Ереване. Вход по паролю.","url":"https://konstantinpopov89.github.io/victory-park-pulse/"},{"name":"victory-park-scratch-demo","group":"yerevan","title":"Ваш день в парке","description":"Прототип маршрута с избранными аттракционами и QR-билетом.","url":"https://konstantinpopov89.github.io/victory-park-scratch-demo/ru/"},{"name":"victory-park-yerevan-concept","group":"yerevan","title":"Парк лесных полян","description":"Концепция развития парка, мастер-план и сценарии посещения.","url":"https://konstantinpopov89.github.io/victory-park-yerevan-concept/"},{"name":"vokrugsveta-park-demo","group":"park-sites","title":"Вокруг света","description":"Демо сайта омского парка с афишей, билетами и пополнением карты.","url":"https://konstantinpopov89.github.io/vokrugsveta-park-demo/"},{"name":"vokrugsveta-queue-demo","group":"park-sites","title":"Своё время","description":"Электронная очередь в Омске глазами гостя и сотрудника. Демо.","url":"https://konstantinpopov89.github.io/vokrugsveta-queue-demo/"},{"name":"weekly-demo-park-report-w32","group":"reports","title":"Неделя парка","description":"Образец недельного отчёта о выручке, погоде и событиях.","url":"https://konstantinpopov89.github.io/weekly-demo-park-report-w32/"},{"name":"world-parks-atlas","group":"reference","title":"Парки мира","description":"Иллюстрированный атлас с картой и сравнением парков.","url":"https://konstantinpopov89.github.io/world-parks-atlas/"}]</script>
+  <script type="module">export const owner = "KonstantinPopov89";
+const pagesHost = owner.toLowerCase() + ".github.io";
+const defaultGroup = "other";
+
+// These notes give existing projects short Russian descriptions. The live list
+// of repositories decides membership, including projects without a note.
+export const sections = [
+  { id: "park-sites", title: "Сайты парков", entries: [
+    ["tyumen-park-demo", "Открытое небо", "Демо сайта парка в Тюмени. Аттракционы Цветного бульвара и билеты."],
+    ["funny-park-tolyatti-demos", "ФАННИ парк", "Две версии сайта для тех, кто планирует выходной в Тольятти."],
+    ["vokrugsveta-park-demo", "Вокруг света", "Демо сайта омского парка с афишей, билетами и пополнением карты."],
+    ["vokrugsveta-queue-demo", "Своё время", "Электронная очередь в Омске глазами гостя и сотрудника. Демо."]
+  ]},
+  { id: "yerevan", title: "Парк Победы в Ереване", entries: [
+    ["victory-park-family-demo", "Семейный визит", "Подбор аттракционов и билетов для всей семьи. Демо."],
+    ["victory-park-krasinsky-demo", "Аттракционы и билеты", "Демо выбора между разовой поездкой и безлимитным билетом.", "ru/"],
+    ["victory-park-scratch-demo", "Ваш день в парке", "Прототип маршрута с избранными аттракционами и QR-билетом.", "ru/"],
+    ["victory-park-yerevan-concept", "Парк лесных полян", "Концепция развития парка, мастер-план и сценарии посещения."]
+  ]},
+  { id: "reports", title: "Отчёты и мониторинг", entries: [
+    ["parks-pulse", "Пульс парков", "Выручка парков в течение дня. Вход по паролю."],
+    ["victory-park-pulse", "Пульс Парка Победы", "Выручка и темп продаж в Ереване. Вход по паролю."],
+    ["ride-ops-dashboard", "Работа аттракционов", "Последний сигнал и история работы каждого аттракциона."],
+    ["ekb-rink-reports", "Катки Екатеринбурга", "Рекомендации на день и недельные отчёты. Для входа нужен ключ."],
+    ["weekly-demo-park-report-w32", "Неделя парка", "Образец недельного отчёта о выручке, погоде и событиях."]
+  ]},
+  { id: "reference", title: "Справочники", entries: [
+    ["world-parks-atlas", "Парки мира", "Иллюстрированный атлас с картой и сравнением парков."],
+    ["attractions-encyclopedia", "Аттракционы мира", "Модели и производители оборудования. Можно сравнить характеристики."],
+    ["attractions-law", "Закон об аттракционах", "Разбор 343-ФЗ на примерах регистрации, проверок и обучения."],
+    ["343fz", "343-ФЗ по ролям", "Проверка применимости закона и калькулятор простоя аттракциона."]
+  ]},
+  { id: defaultGroup, title: "Другие проекты", entries: [
+    ["skolkovo-ai-1c", "ИИ-агенты в 1С", "Три выступления AI-клуба Сколково со схемами и примерами."],
+    ["tishe-stoic", "Тише", "Карточки по стоицизму с вопросами для размышления."],
+    ["myshows-serials", "Гербарий сериалов", "История просмотров MyShows и подбор сериала на вечер."]
+  ]}
+];
+
+const notes = new Map();
+for (const section of sections) {
+  for (const [name, title, description, path] of section.entries) {
+    notes.set(name, { group: section.id, title, description, path });
+  }
+}
+
+export async function listPublicSites(headers = {}, request = fetch) {
+  const repositories = new Map();
+  for (let page = 1; ; page++) {
+    const url = new URL("https://api.github.com/users/" + owner + "/repos");
+    url.search = new URLSearchParams({ type: "owner", sort: "full_name",
+      direction: "asc", per_page: "100", page: String(page) });
+    const response = await request(url, { headers, signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error("GitHub repository list: HTTP " + response.status);
+    const batch = await response.json();
+    if (!Array.isArray(batch)) throw new Error("Invalid GitHub repository list");
+    for (const repo of batch) {
+      if (!repo.private && repo.has_pages && repo.owner?.login.toLowerCase() === owner.toLowerCase()
+          && repo.name.toLowerCase() !== pagesHost) repositories.set(repo.id, repo);
+    }
+    if (batch.length < 100) return [...repositories.values()];
+  }
+}
+
+function entryUrls(repo, note) {
+  const root = "https://" + pagesHost + "/" + encodeURIComponent(repo.name) + "/";
+  const urls = new Set();
+  if (note?.path) urls.add(new URL(note.path, root).href);
+  // A repository homepage may be an unrelated commercial or official website.
+  // Only a path inside this project's Pages address is a candidate here.
+  try {
+    const homepage = new URL(repo.homepage);
+    if (homepage.href.startsWith(root) && !homepage.search && !homepage.hash) urls.add(homepage.href);
+  } catch { /* homepage is optional */ }
+  urls.add(root);
+  return [...urls];
+}
+
+function tidy(value) {
+  return (value || "").replace(/\s+/g, " ").trim();
+}
+
+export function shortText(value, length) {
+  const clean = tidy(value);
+  if (clean.length <= length) return clean;
+  const part = clean.slice(0, length - 1);
+  return (part.replace(/\s+\S*$/, "") || part).trimEnd() + "…";
+}
+
+async function readHead(response, navigation = false) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let html = "", size = 0;
+  try {
+    while (size < 160000) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.length;
+      html += decoder.decode(value, { stream: true });
+      if (!navigation && /<\/p\s*>/i.test(html)) break;
+    }
+    return html + decoder.decode();
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
+
+function publishedLinks(doc, base, root, fromReadme) {
+  const links = [];
+  for (const a of doc.querySelectorAll("a[href]")) {
+    let candidate;
+    try { candidate = new URL(a.getAttribute("href"), base); } catch { continue; }
+    if (!candidate.href.startsWith(root) || candidate.username || candidate.password) continue;
+    candidate.search = ""; candidate.hash = "";
+    const label = tidy(a.getAttribute("aria-label") || a.textContent);
+    // Some sites publish a language chooser at their 404, e.g. /v6/ru/404/.
+    // Its public parent is a candidate only if it really serves a landing page.
+    const errorFolder = /\/(?:404|not-found)(?:\/index\.html?)?\/?$/i;
+    const language = /^(русский|english|հայերեն|ru|en|hy)$/i.test(label);
+    let priority;
+    if (errorFolder.test(candidate.pathname)) {
+      candidate.pathname = candidate.pathname.replace(errorFolder, "/");
+      priority = /^(русский|ru)$/i.test(label) ? 1 : 3;
+    } else if (/главн|на сайт|открыть|перейти|домой|home|visit site|open demo/i.test(label) || a.rel === "home") {
+      priority = 0;
+    } else if (language || fromReadme) {
+      priority = 2;
+    } else continue;
+    if (/\.[a-z0-9]+$/i.test(candidate.pathname) && !/\.html?$/i.test(candidate.pathname)) continue;
+    links.push({ url: candidate.href, priority });
+  }
+  return links.sort((a, b) => a.priority - b.priority).map((link) => link.url);
+}
+
+export async function inspectEntry(urls, needsCopy, parseHtml, request, readme) {
+  const root = urls.at(-1);
+  const candidates = new Set(urls);
+  let transient;
+  async function probe(url) {
+    const response = await request(url, { signal: AbortSignal.timeout(12000), credentials: "omit" });
+    const html = response.headers.get("content-type")?.includes("text/html");
+    if (!response.ok && response.status !== 404 && response.status !== 410) {
+      await response.body?.cancel();
+      throw new Error("Pages entry: HTTP " + response.status);
+    }
+    if (!html || !response.body) {
+      await response.body?.cancel();
+      return response.ok ? { url } : null;
+    }
+    const doc = parseHtml(await readHead(response, !response.ok));
+    const title = tidy(doc.querySelector("title")?.textContent);
+    const isError = !response.ok || /^(?:404\b|page not found\b|страница не найдена(?:\s|[·|:.!?-]|$))/iu.test(title);
+    if (isError) {
+      for (const link of publishedLinks(doc, url, root, false)) {
+        if (candidates.size < urls.length + 6) candidates.add(link);
+      }
+      return null;
+    }
+    if (!needsCopy) return { url };
+    const meta = (key) => tidy(doc.querySelector('meta[name="' + key + '"],meta[property="' + key + '"]')?.getAttribute("content"));
+    return { url, title: meta("og:title") || title || tidy(doc.querySelector("h1")?.textContent),
+      description: meta("description") || meta("og:description") || tidy(doc.querySelector("main p,article p,p")?.textContent) };
+  }
+  const attempted = new Set();
+  async function findWorking() {
+    for (const url of candidates) {
+      if (attempted.has(url)) continue;
+      attempted.add(url);
+      try {
+        const result = await probe(url);
+        if (result) return result;
+      } catch (error) { transient = error; }
+    }
+    return null;
+  }
+  const direct = await findWorking();
+  if (direct) return direct;
+  if (readme) {
+    const response = await readme();
+    if (response.ok && response.body) {
+      const doc = parseHtml(await readHead(response, true));
+      for (const link of publishedLinks(doc, root, root, true).slice(0, 6)) candidates.add(link);
+      const documented = await findWorking();
+      if (documented) return documented;
+    } else await response.body?.cancel();
+  }
+  if (transient) throw transient;
+  return { unavailable: true };
+}
+
+export async function collectProjects({ previous = [], verifyAll = false, parseHtml,
+  apiHeaders = {}, request = fetch } = {}) {
+  const repos = await listPublicSites(apiHeaders, request);
+  const prior = new Map(previous.map((project) => [project.name, project]));
+  async function project(repo) {
+    const name = repo.name;
+    const note = notes.get(name.toLowerCase());
+    const old = prior.get(name);
+    const urls = entryUrls(repo, note);
+    let detail = old || {};
+    if (verifyAll || !old) {
+      try {
+        const readme = () => request("https://api.github.com/repos/" + owner + "/" + encodeURIComponent(name) + "/readme",
+          { headers: { ...apiHeaders, Accept: "application/vnd.github.html+json" },
+            signal: AbortSignal.timeout(10000), redirect: "error" });
+        detail = await inspectEntry(urls, !note, parseHtml, request, readme);
+      } catch {
+        // Keep a previously verified link on transient errors. A new site is
+        // retried at the next visit or build until a working link is verified.
+        if (!old) return null;
+        detail = old;
+      }
+    }
+    if (detail.unavailable) return null;
+    const title = note?.title || detail.title || old?.title || name.replace(/[-_]+/g, " ");
+    const description = note?.description || tidy(repo.description) || detail.description
+      || old?.description || "Автор пока не добавил описание.";
+    return { name, group: note?.group || defaultGroup, title: shortText(title, 76), description: shortText(description, 150),
+      url: detail.url };
+  }
+  const results = [];
+  for (let i = 0; i < repos.length; i += 5) {
+    results.push(...await Promise.all(repos.slice(i, i + 5).map(project)));
+  }
+  return results.filter(Boolean).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+}
+
+const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => entities[char]);
+}
+
+export function countLabel(n) {
+  const last = n % 10, lastTwo = n % 100;
+  if (lastTwo >= 11 && lastTwo <= 14) return n + " проектов";
+  if (last === 1) return n + " проект";
+  return n + (last >= 2 && last <= 4 ? " проекта" : " проектов");
+}
+
+export function renderSections(projects) {
+  return sections.map((section) => {
+    const ranks = new Map(section.entries.map(([name], index) => [name, index]));
+    const items = projects.filter((p) => p.group === section.id).sort((a, b) => {
+      const diff = (ranks.get(a.name) ?? Infinity) - (ranks.get(b.name) ?? Infinity);
+      return diff || a.title.localeCompare(b.title, "ru");
+    });
+    if (!items.length) return "";
+    const links = items.map((p) => {
+      return '<li data-project="' + escapeHtml(p.name) + '"><a class="project" href="' + escapeHtml(p.url) + '">'
+        + '<span class="project-name">' + escapeHtml(p.title) + '<i class="arrow" aria-hidden="true">↗</i></span>'
+        + '<span class="description">' + escapeHtml(p.description) + '</span></a></li>';
+    }).join("");
+    return '<section class="shelf" id="' + section.id + '" aria-labelledby="h-' + section.id + '">'
+      + '<div class="section-head"><h2 id="h-' + section.id + '">' + escapeHtml(section.title) + '</h2>'
+      + '<span class="section-count" aria-label="' + countLabel(items.length) + '">' + items.length + '</span></div>'
+      + '<ul>' + links + '</ul></section>';
+  }).join("\n");
+}
+
+const directory = document.getElementById("directory");
+const total = document.getElementById("total");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+let projects = JSON.parse(document.getElementById("snapshot").textContent);
+
+function searchable(text) {
+  return text.toLocaleLowerCase("ru").replaceAll("ё", "е").replaceAll("‑", "-");
+}
+
+function filter() {
+  const words = searchable(search.value).trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const section of directory.querySelectorAll(".shelf")) {
+    let visible = 0;
+    const heading = section.querySelector("h2").textContent;
+    for (const row of section.querySelectorAll("[data-project]")) {
+      const text = searchable([heading, row.dataset.project, row.querySelector(".project-name").textContent,
+        row.querySelector(".description").textContent].join(" "));
+      row.hidden = !words.every((word) => text.includes(word));
+      if (!row.hidden) visible++;
+    }
+    section.hidden = visible === 0;
+    section.querySelector(".section-count").textContent = String(visible);
+    section.querySelector(".section-count").setAttribute("aria-label", countLabel(visible));
+    count += visible;
+  }
+  total.textContent = words.length ? countLabel(count) + " из " + projects.length : countLabel(projects.length);
+  empty.hidden = !words.length || count !== 0;
+}
+
+function resetSearch() {
+  search.value = "";
+  filter();
+  search.focus();
+}
+
+document.getElementById("search-box").hidden = false;
+document.getElementById("clear").addEventListener("click", resetSearch);
+search.addEventListener("input", filter);
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && search.value) { event.preventDefault(); resetSearch(); }
+});
+
+async function refresh() {
+  try {
+    const publicRepos = await collectProjects({ previous: projects,
+      parseHtml: (html) => new DOMParser().parseFromString(html, "text/html") });
+    const publicUrls = new Set(publicRepos.map((p) => p.url));
+    const updated = [...publicRepos, ...projects.filter((p) => p.fromPublicPage && !publicUrls.has(p.url))];
+    if (JSON.stringify(projects) !== JSON.stringify(updated)) {
+      projects = updated;
+      directory.innerHTML = renderSections(projects);
+      filter();
+    }
+  } catch {
+    document.getElementById("note").textContent = "Показана сохранённая версия каталога.";
+  }
+}
+
+if (location.protocol === "https:" || location.protocol === "http:") refresh();
+</script>
+</body>
+</html>
