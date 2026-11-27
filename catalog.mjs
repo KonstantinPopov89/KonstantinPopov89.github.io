@@ -132,9 +132,46 @@ function publishedLinks(doc, base, root, fromReadme) {
   return links.sort((a, b) => a.priority - b.priority).map((link) => link.url);
 }
 
-export async function inspectEntry(urls, needsCopy, parseHtml, request, readme) {
+// A small report can have one HTML file and no index or advertised landing.
+// Inspect only the public publishing directory, then verify the actual URL.
+async function singleFileFromSource(repo, headers, request) {
+  const api = "https://api.github.com/repos/" + owner + "/" + encodeURIComponent(repo.name);
+  async function json(path) {
+    const res = await request(api + path, { headers, redirect: "error", signal: AbortSignal.timeout(10000) });
+    if (res.ok) return res.json();
+    await res.body?.cancel();
+    return null;
+  }
+  const settings = await json("/pages");
+  const source = settings?.source;
+  let ref = source?.branch;
+  if (!ref) {
+    const deployments = await json("/deployments?environment=github-pages&per_page=1");
+    ref = deployments?.[0]?.sha || repo.default_branch;
+  }
+  if (!ref) return [];
+  const folder = (source?.path || "").split("/").filter(Boolean).map(encodeURIComponent).join("/");
+  const readDir = (name) => json("/contents" + (name ? "/" + name : "") + "?ref=" + encodeURIComponent(ref));
+  const files = await readDir(folder);
+  if (!Array.isArray(files)) return [];
+  const directories = [files];
+  if (!source && files.some((file) => file.type === "dir" && file.name === "docs")) {
+    const docs = await readDir("docs");
+    if (Array.isArray(docs)) directories.push(docs);
+  }
+  const candidates = new Set();
+  for (const entries of directories) {
+    const html = entries.filter((f) => f.type === "file" && /\.html?$/i.test(f.name)
+      && !/^(?:404|403|500|offline|not-found|error)\./i.test(f.name));
+    if (html.length === 1) candidates.add(encodeURIComponent(html[0].name));
+  }
+  return [...candidates];
+}
+
+export async function inspectEntry(urls, needsCopy, parseHtml, request, { readme, sourceFile, previousUrl } = {}) {
   const root = urls.at(-1);
   const candidates = new Set(urls);
+  if (previousUrl?.startsWith(root)) candidates.add(previousUrl);
   let transient;
   async function probe(url) {
     const response = await request(url, { signal: AbortSignal.timeout(12000), credentials: "omit" });
@@ -176,13 +213,20 @@ export async function inspectEntry(urls, needsCopy, parseHtml, request, readme) 
   const direct = await findWorking();
   if (direct) return direct;
   if (readme) {
-    const response = await readme();
-    if (response.ok && response.body) {
-      const doc = parseHtml(await readHead(response, true));
-      for (const link of publishedLinks(doc, root, root, true).slice(0, 6)) candidates.add(link);
-      const documented = await findWorking();
-      if (documented) return documented;
-    } else await response.body?.cancel();
+    try {
+      const response = await readme();
+      if (response.ok && response.body) {
+        const doc = parseHtml(await readHead(response, true));
+        for (const link of publishedLinks(doc, root, root, true).slice(0, 6)) candidates.add(link);
+        const documented = await findWorking();
+        if (documented) return documented;
+      } else await response.body?.cancel();
+    } catch (error) { transient = error; }
+  }
+  if (sourceFile) {
+    for (const file of await sourceFile()) candidates.add(new URL(file, root).href);
+    const single = await findWorking();
+    if (single) return single;
   }
   if (transient) throw transient;
   return { unavailable: true };
@@ -203,7 +247,9 @@ export async function collectProjects({ previous = [], verifyAll = false, parseH
         const readme = () => request("https://api.github.com/repos/" + owner + "/" + encodeURIComponent(name) + "/readme",
           { headers: { ...apiHeaders, Accept: "application/vnd.github.html+json" },
             signal: AbortSignal.timeout(10000), redirect: "error" });
-        detail = await inspectEntry(urls, !note, parseHtml, request, readme);
+        detail = await inspectEntry(urls, !note, parseHtml, request, {
+          readme, previousUrl: old?.url, sourceFile: () => singleFileFromSource(repo, apiHeaders, request)
+        });
       } catch {
         // Keep a previously verified link on transient errors. A new site is
         // retried at the next visit or build until a working link is verified.

@@ -85,6 +85,25 @@ test("finds a documented Pages landing, ignoring unrelated README links", async 
   assert.equal(sites[0].url, "https://konstantinpopov89.github.io/manual/site/");
 });
 
+test("finds the only published HTML file in docs and keeps a working URL if the README goes offline", async () => {
+  const address = "https://konstantinpopov89.github.io/single/report.html";
+  let metadataAvailable = true;
+  const request = (url) => {
+    const { pathname } = new URL(url);
+    if (pathname.endsWith("/repos")) return list([repo("single", 11, { default_branch: "main" })]);
+    if (String(url) === address) return page("<title>Отчёт</title><p>Обзор показателей</p>");
+    if (!metadataAvailable && new URL(url).hostname === "api.github.com") return new Response(null, { status: 503 });
+    if (pathname.endsWith("/pages")) return list({source:{branch:"release",path:"/docs"}});
+    if (pathname.endsWith("/contents/docs")) return list([{name:"404.html",type:"file"},{name:"report.html",type:"file"}]);
+    return new Response(null, { status: 404 });
+  };
+  const first = await collectProjects({ request, parseHtml });
+  assert.equal(first[0].url, address);
+  metadataAvailable = false;
+  const next = await collectProjects({ previous: first, verifyAll: true, request, parseHtml });
+  assert.deepEqual(next, first);
+});
+
 test("retains verified links during project outages and renders repository descriptions as text", async () => {
   const previous = [{ name: "demo", url: "https://konstantinpopov89.github.io/demo/ru/", title: "Демо" }];
   const text = '<img alt="текст описания">';
